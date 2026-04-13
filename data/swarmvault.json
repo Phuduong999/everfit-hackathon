@@ -1,0 +1,90 @@
+{
+  "nodes": [
+    {
+      "id": "codex_agent",
+      "label": "Codex",
+      "kind": "agent",
+      "summary": "Execution-oriented agent that translates a user request into retrieval and reasoning steps.",
+      "metadata": {
+        "responsibilities": [
+          "query planning",
+          "context assembly",
+          "response synthesis"
+        ]
+      }
+    },
+    {
+      "id": "swarmvault",
+      "label": "SwarmVault",
+      "kind": "knowledge_graph",
+      "summary": "Project memory layer that stores entities, relationships, and operational notes for retrieval.",
+      "metadata": {
+        "storage": "json",
+        "future_backends": [
+          "neo4j",
+          "networkx",
+          "postgres"
+        ]
+      }
+    },
+    {
+      "id": "local_llm_api",
+      "label": "Local LLM API",
+      "kind": "model_gateway",
+      "summary": "OpenAI-compatible HTTP interface backed by a model server running on the same machine or LAN.",
+      "metadata": {
+        "examples": [
+          "Ollama",
+          "LM Studio",
+          "vLLM"
+        ]
+      }
+    },
+    {
+      "id": "prompt_assembly",
+      "label": "Prompt Assembly",
+      "kind": "reasoning_step",
+      "summary": "Builds the final model input by combining user intent, graph context, and execution instructions.",
+      "metadata": {}
+    },
+    {
+      "id": "retrieval",
+      "label": "Retrieval",
+      "kind": "pipeline_step",
+      "summary": "Selects relevant nodes and expands graph neighbors to ground the model with local context.",
+      "metadata": {}
+    }
+  ],
+  "edges": [
+    {
+      "source": "codex_agent",
+      "target": "retrieval",
+      "relation": "starts_with",
+      "summary": "The agent first retrieves context before asking the model to reason."
+    },
+    {
+      "source": "retrieval",
+      "target": "swarmvault",
+      "relation": "reads_from",
+      "summary": "Retrieval pulls relevant entities and relationships from SwarmVault."
+    },
+    {
+      "source": "codex_agent",
+      "target": "prompt_assembly",
+      "relation": "builds",
+      "summary": "Codex turns graph results into a model-ready prompt."
+    },
+    {
+      "source": "prompt_assembly",
+      "target": "local_llm_api",
+      "relation": "sends_to",
+      "summary": "The assembled prompt is sent to the local model endpoint for reasoning."
+    },
+    {
+      "source": "swarmvault",
+      "target": "local_llm_api",
+      "relation": "grounds",
+      "summary": "SwarmVault context constrains the model with local facts and relationships."
+    }
+  ]
+}

@@ -1,0 +1,669 @@
+{
+  "source": "https://help.everfit.io/en/",
+  "generated_at": "2026-04-12T11:36:51.920323+00:00",
+  "stats": {
+    "locale": "en",
+    "discovered_article_url_count": 10,
+    "discovered_collection_url_count": 17,
+    "fetched_article_count": 10,
+    "fetched_collection_count": 17
+  },
+  "nodes": [
+    {
+      "id": "source:everfit_help_center",
+      "label": "Everfit Help Center",
+      "kind": "knowledge_source",
+      "summary": "Official Everfit product help center articles and collections.",
+      "content": "",
+      "metadata": {
+        "url": "https://help.everfit.io/en/",
+        "source": "https://help.everfit.io/en/",
+        "article_count": 10
+      }
+    },
+    {
+      "id": "collection:2079376",
+      "label": "Client App",
+      "kind": "help_collection",
+      "summary": "Understanding basics about the Everfit client app",
+      "content": "",
+      "metadata": {
+        "url": "https://help.everfit.io/en/collections/2079376-client-app",
+        "article_count": 57,
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:1789451",
+      "label": "Everfit's Workout Builder",
+      "kind": "help_collection",
+      "summary": "Everything you need to write workouts and manage client training",
+      "content": "",
+      "metadata": {
+        "url": "https://help.everfit.io/en/collections/1789451-everfit-s-workout-builder",
+        "article_count": 40,
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:2724256",
+      "label": "Forums and Leaderboards",
+      "kind": "help_collection",
+      "summary": "Learn how to use tools to develop community and motivate your clients",
+      "content": "",
+      "metadata": {
+        "url": "https://help.everfit.io/en/collections/2724256-forums-and-leaderboards",
+        "article_count": 9,
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:1576912",
+      "label": "Getting Started",
+      "kind": "help_collection",
+      "summary": "Learn how to manage your training programs and clients",
+      "content": "",
+      "metadata": {
+        "url": "https://help.everfit.io/en/collections/1576912-getting-started",
+        "article_count": 49,
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:2124384",
+      "label": "Group Coaching (Autoflow / Automation)",
+      "kind": "help_collection",
+      "summary": "Learn how to create and manage an Autoflow",
+      "content": "",
+      "metadata": {
+        "url": "https://help.everfit.io/en/collections/2124384-group-coaching-autoflow-automation",
+        "article_count": 21,
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:1649397",
+      "label": "Manage Clients",
+      "kind": "help_collection",
+      "summary": "Everything you need to know to manage clients",
+      "content": "",
+      "metadata": {
+        "url": "https://help.everfit.io/en/collections/1649397-manage-clients",
+        "article_count": 25,
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:2945594",
+      "label": "Metrics",
+      "kind": "help_collection",
+      "summary": "Track and Manage any Metrics",
+      "content": "",
+      "metadata": {
+        "url": "https://help.everfit.io/en/collections/2945594-metrics",
+        "article_count": 5,
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:2541271",
+      "label": "Nutrition Coaching",
+      "kind": "help_collection",
+      "summary": "Understanding how to use Everfit to assign tasks to increase accountability",
+      "content": "",
+      "metadata": {
+        "url": "https://help.everfit.io/en/collections/2541271-nutrition-coaching",
+        "article_count": 39,
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:2571710",
+      "label": "On-demand Training Features",
+      "kind": "help_collection",
+      "summary": "Powerful low-touch tools to scale your training business",
+      "content": "",
+      "metadata": {
+        "url": "https://help.everfit.io/en/collections/2571710-on-demand-training-features",
+        "article_count": 8,
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:3210719",
+      "label": "Payment & Packages",
+      "kind": "help_collection",
+      "summary": "All-in-one payment solution that lets you collect recurring or one-time payments",
+      "content": "",
+      "metadata": {
+        "url": "https://help.everfit.io/en/collections/3210719-payment-packages",
+        "article_count": 25,
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:3107328",
+      "label": "Privacy and Security",
+      "kind": "help_collection",
+      "summary": "Everfit Help Center collection with 1 articles.",
+      "content": "",
+      "metadata": {
+        "url": "https://help.everfit.io/en/collections/3107328-privacy-and-security",
+        "article_count": 1,
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:1649429",
+      "label": "Settings",
+      "kind": "help_collection",
+      "summary": "First steps to setting up your brand new Everfit Account",
+      "content": "",
+      "metadata": {
+        "url": "https://help.everfit.io/en/collections/1649429-settings",
+        "article_count": 15,
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:2863885",
+      "label": "Tasks & Habits",
+      "kind": "help_collection",
+      "summary": "Increase client accountability with task and habit tracking. Provide holistic coaching and integrate mindfulness and healthy lifestyle changes for long-lasting results.",
+      "content": "",
+      "metadata": {
+        "url": "https://help.everfit.io/en/collections/2863885-tasks-habits",
+        "article_count": 18,
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:1789337",
+      "label": "Team Features",
+      "kind": "help_collection",
+      "summary": "How to invite a new member and share training assets with the team",
+      "content": "",
+      "metadata": {
+        "url": "https://help.everfit.io/en/collections/1789337-team-features",
+        "article_count": 6,
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:2671104",
+      "label": "Troubleshooting",
+      "kind": "help_collection",
+      "summary": "Everfit Help Center collection with 5 articles.",
+      "content": "",
+      "metadata": {
+        "url": "https://help.everfit.io/en/collections/2671104-troubleshooting",
+        "article_count": 5,
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:3154659",
+      "label": "White Label Solution",
+      "kind": "help_collection",
+      "summary": "How to set up your Apple Developer Account and Google developer Account",
+      "content": "",
+      "metadata": {
+        "url": "https://help.everfit.io/en/collections/3154659-white-label-solution",
+        "article_count": 5,
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:6758136",
+      "label": "Zapier Integration",
+      "kind": "help_collection",
+      "summary": "Everfit Help Center collection with 3 articles.",
+      "content": "",
+      "metadata": {
+        "url": "https://help.everfit.io/en/collections/6758136-zapier-integration",
+        "article_count": 3,
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:11106113",
+      "label": "Collection 11106113",
+      "kind": "help_collection",
+      "summary": "Collection referenced by Everfit Help Center articles but not listed in the sitemap collections.",
+      "content": "",
+      "metadata": {
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:11106156",
+      "label": "Collection 11106156",
+      "kind": "help_collection",
+      "summary": "Collection referenced by Everfit Help Center articles but not listed in the sitemap collections.",
+      "content": "",
+      "metadata": {
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:11106206",
+      "label": "Collection 11106206",
+      "kind": "help_collection",
+      "summary": "Collection referenced by Everfit Help Center articles but not listed in the sitemap collections.",
+      "content": "",
+      "metadata": {
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:11106217",
+      "label": "Collection 11106217",
+      "kind": "help_collection",
+      "summary": "Collection referenced by Everfit Help Center articles but not listed in the sitemap collections.",
+      "content": "",
+      "metadata": {
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:11325007",
+      "label": "Collection 11325007",
+      "kind": "help_collection",
+      "summary": "Collection referenced by Everfit Help Center articles but not listed in the sitemap collections.",
+      "content": "",
+      "metadata": {
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:3155080",
+      "label": "Collection 3155080",
+      "kind": "help_collection",
+      "summary": "Collection referenced by Everfit Help Center articles but not listed in the sitemap collections.",
+      "content": "",
+      "metadata": {
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "collection:9970881",
+      "label": "Collection 9970881",
+      "kind": "help_collection",
+      "summary": "Collection referenced by Everfit Help Center articles but not listed in the sitemap collections.",
+      "content": "",
+      "metadata": {
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "article:10172911",
+      "label": "Assign interactive recipe books to multiple clients",
+      "kind": "help_article",
+      "summary": "Assign interactive recipe books to multiple clients at once",
+      "content": "Once you've created your interactive recipe books, you can easily assign them to multiple clients at once.\n\nRelated: Assign recipe books to individual clients\n\nQuick links:\n\n- Add multiple clients to recipe books\n- Remove clients from the recipe book\n\n___________________________________________________________\n\nAdd multiple clients to interactive recipe books\n\nOn the Recipe Books page, select an interactive recipe book and navigate to the Clients tab to manage client assignments.\n\nSelect clients from the list and click Save to assign them to the recipe book.\n\nTo quickly assign all your clients, click the “Add All Clients” button.\n\nSearch for clients\n\nUse the search bar to find a specific client by entering their name.\n\n___________________________________________________________\n\nRemove clients from recipe books\n\nCheck the boxes next to the clients you want to remove from the recipe book, then click the button to confirm the removal.",
+      "metadata": {
+        "url": "https://help.everfit.io/en/articles/10172911-assign-interactive-recipe-books-to-multiple-clients",
+        "collection_name": "Collection 11106217",
+        "last_updated": "2025-05-20T07:40:36Z",
+        "author": "Emma",
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "article:10031710",
+      "label": "Birthday reminders",
+      "kind": "help_article",
+      "summary": "Receive notifications for your client's birthdays.",
+      "content": "Celebrating your clients' birthdays is a wonderful way to strengthen your relationship and show that you care. By receiving timely notifications about your clients’ birthdays, you can personalize your interactions and make them feel valued on their special day.\n\nThis feature not only enhances client engagement but also fosters a supportive community within your practice.\n\n___________________________________________________________\n\nBirthday notifications\n\nOn a client's birthday, coaches and sub-coaches will receive a notification at 7 AM according to the client's time zone.\n\nThis birthday notification is applicable only to active clients and will be displayed in the \"Today's Birthdays\" section of the notification list.\n\nTapping on the notification will take you to the private chat with the selected client, where a prefilled birthday message will be ready to send.\n\nWhen you tap on an older birthday notification, it will navigate you to the private chat with the selected client, where a prefilled \"Happy Belated Birthday\" message will be ready to send.\n\n___________________________________________________________\n\nNotification center\n\nTapping on \"Manage Birthday\" will navigate you to the notification center in the Birthdays tab.\n\nIn this tab, you’ll find three sections:\n\n- TODAY’S BIRTHDAYS: This includes all notifications for clients whose birthdays are on the current day (based on their time zone).\n- RECENT BIRTHDAYS: This includes notifications for client birthdays in the past 7 days (excluding the current day).\n- UPCOMING BIRTHDAYS: This includes notifications for client birthdays in the next 7 days (excluding the current day).\n\nIn the All Notifications tab, you will see a section called TODAY’S BIRTHDAYS, which includes all notifications for clients who have a birthday on the current day (based on their time zone).\n\n___________________________________________________________\n\nNotification setting\n\nIn the notification settings, you can enable or disable push and in-app notifications for clients' birthdays.\n\n___________________________________________________________\n\nBirthday notification tab (Coach app)\n\nUsing the coach mobile app, you can tap on \"Manage birthdays\" to navigate to the Birthdays notification tab.\n\nTapping on \"View More\" will navigate to the Birthdays Notification tab, where you can view all sections, similar to the web app.",
+      "metadata": {
+        "url": "https://help.everfit.io/en/articles/10031710-birthday-reminders",
+        "collection_name": "Settings",
+        "last_updated": "2025-02-21T07:57:06Z",
+        "author": "Emma",
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "article:10137176",
+      "label": "Client app: Create your own recipe collection",
+      "kind": "help_article",
+      "summary": "Create your own recipe collections.",
+      "content": "Create personalized recipe collections to keep all your favorites in one place.\n\n___________________________________________________________\n\nHow to create a collection\n\nFrom the You screen, navigate to the Recipe Collections section.\n​\n\nIn your collections, you’ll find two types:\n\n- Saved Collection: A default collection that includes all saved recipes. This collection cannot be edited, renamed, or removed.\n- Custom Collections: Collections that you create.\n\nTo add a new custom collection:\n\n- Tap the Add button in the top right corner.\n- Name your collection, then tap Next to select recipes from your saved list to add, or leave it blank without any recipes.\n- Hit Save once you're done.\n\n___________________________________________________________\n\nHow to add recipes to your collection\n\nAdd recipes from the recipe detail\n\nWhile viewing a recipe, tap the bookmark icon at the top right corner. This will open a pop-up showing all your collections, including the default \"Saved\" collection and any custom collections you’ve created.\n​\n\nDefault Save:\n\n- The recipe will automatically be added to the default \"Saved\" collection.\n- To close the pop-up without adding to a custom collection, simply tap outside the pop-up. The recipe will remain in the \"Saved\" collection.\n\nSave to a Custom Collection:\n\n- If you want to save the recipe to a specific custom collection, tap on the desired collection within the pop-up. Note: A recipe can only be added to one custom collection at a time.\n- After selecting the collection, the pop-up will close, and the recipe will be added to both the \"Saved\" collection and the chosen custom collection.\n\nAdd recipe from the collection detail\n\nFrom the collection detail screen, tap the '...' button in the top right corner and select 'Add to Collection'. This will take you to the default 'Saved' collection, where you can select recipes to add to your current collection.\n\n___________________________________________________________\n\nCreate a new collection when saving recipes\n\nWhen saving your favorite recipes, you’ll see an option to create New collection. Just tap it to set up your new collection.\n\n___________________________________________________________\n\nView and manage collection details\n\nTap on a collection from your collection list to access its details.\n\nAdd Recipes to Meal Planner\n\n- In the collection detail screen, you can add a recipe to the Meal Planner by tapping the (+) button.\n- Note: The (+) button won’t appear if: - Your plan includes only the Structured Meal Plan, or\n- Your plan includes both the Structured Meal Plan and Recipe Book, but the Recipe Book doesn’t have any data.\n\nAccess Removed Recipes\n\nIf a recipe was removed by your coach, you won’t be able to access it.\n​\n\nYou can swipe left on a recipe and tap the Remove button to delete it from the collection.\n\n___________________________________________________________\n\nEdit/Delete a collection\n\nTap the \"...\" button at the top right corner of the collection detail screen to edit or delete the collection.\n\n___________________________________________________________\n\nUnsave a recipe from a collection\n\nUnsave from \"Saved\" Collection:\n\n- Tap the bookmark icon at the top of the recipe detail screen.\n- Then, tap the bookmark next to the \"Saved\" collection.\n- If the recipe isn’t saved in any other custom collection, the pop-up will close, and the recipe will be removed from \"Saved\".\n\nUnsave from a Custom Collection:\n\n- If the recipe is saved in another custom collection, a confirmation pop-up will appear.\n- Confirming will remove the recipe from both the \"Saved\" collection and the selected custom collection.\n\nRemove from Specific Custom Collections:\n\n- To remove a recipe from a specific custom collection, tap on that collection in the pop-up.\n- The pop-up will close, and the recipe will be removed only from that custom collection. Note: You can remove a recipe from only one custom collection at a time.\n\nRemove from Collection Detail Screen:\n\nIn the collection detail screen, swipe left on the recipe and tap the bookmark icon to remove it from that collection.",
+      "metadata": {
+        "url": "https://help.everfit.io/en/articles/10137176-client-app-create-your-own-recipe-collection",
+        "collection_name": "Collection 11325007",
+        "last_updated": "2026-01-10T07:10:29Z",
+        "author": "Emma",
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "article:10172830",
+      "label": "Create promo codes for packages",
+      "kind": "help_article",
+      "summary": "Set up personalized discount codes for your packages",
+      "content": "Create promo codes for your packages to offer discounts and attract clients. This powerful feature simplifies managing promotions, making it easy to boost engagement and grow your business.\n\nRelated:\n\n- How to set up a Package\n- Selling your first package\n\n___________________________________________________________\n\nQuick links:\n\n- Create a new promo code\n- Manage promo codes\n- How to edit and archive your promo code\n- How clients redeem a promo code\n\n___________________________________________________________\n\nCreate a new promo code\n\nTo create a promo code, head to the Promo Codes section and click on \"Add New Promo Code.\"\n\nFrom there, you can either create a custom discount code from scratch or select one of the available templates to get started quickly.\n\nSelect your discount type\n\nChoose from two types of discounts:\n\n- Percentage Discount: Enter a value between 1% and 99%.\n- Fixed Amount Discount: Enter a value between $1 and $1,000.\n\nSet the duration\n\nDecide when the promo code will apply:\n\n- First Purchase: Valid only for the initial purchase.\n- All Recurring Payments: Applies to every payment in the subscription.\n​Note: Promo codes for recurring payments will remain active for the entire subscription duration. Use this option carefully to align with your business goals.\n​ -\n- Number of Invoices: Discount for the selected number of invoices. For example, if a package includes three invoices, you can set the number of invoices to two when creating a coupon. This means your client can apply the promo code twice for their subscription.\n\nAdvanced settings\n\nYou can select specific published packages to apply the discount. Discounts cannot be applied to unpublished packages.\n\nTo remove a package from the list, hover over it to reveal the trash icon and click to delete.\n\nActivate the code\n\nOnce you’ve entered all the necessary details, activate the promo code and click 'Create' to finalize it.\n\n- Inactive Status: The promo code will not work when clients purchase a package.\n- Active Status: The promo code will be valid for use with a package.\n\nOptional: Set an expiration date\n\nYou can specify an end date for the promotion if needed.\n\nImportant: Each promo code must be unique within your workspace. If you enter a promo code that already exists, an error message will appear, indicating that the code already exists.\n\n___________________________________________________________\n\nManage promo codes\n\nYou can hover over a promo code to easily copy it.\n\nOnce a code has been redeemed, clicking on the code will display the redemption details along with the promo code information.\n\n___________________________________________________________\n\nHow to edit and archive your promo code\n\nOnce you've created your promo code, you can only edit its name and status.\n\nTo archive a promo code, you must first deactivate it.\n\n___________________________________________________________\n\nHow clients redeem a promo code\n\nWhen making a purchase, your client will see a field to input the promo code.\n\nThey will need to click the Submit button to apply the code. After submitting, the price will update to reflect the discount.\n\nNote: A client cannot apply a promo code if it is incorrect, expired, or exceeds the package price.",
+      "metadata": {
+        "url": "https://help.everfit.io/en/articles/10172830-create-promo-codes-for-packages",
+        "collection_name": "Collection 9970881",
+        "last_updated": "2025-05-26T07:48:09Z",
+        "author": "Emma",
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "article:10221297",
+      "label": "Generating Recipes from PDF",
+      "kind": "help_article",
+      "summary": "Effortlessly transfer recipes from PDF to Everfit",
+      "content": "Empower coaches to effortlessly generate recipes directly from PDF files, ensuring seamless integration into Everfit.\n\n___________________________________________________________\n\nTwo easy ways to generate recipes from PDF:\n\n- Upload a PDF to generate a recipe\n- Drag and drop PDF to generate a recipe\n\n___________________________________________________________\n\nUpload a PDF to generate a recipe\n\n1. Click the \"PDF\" button.\n2. Select a PDF file with a single recipe from your device.\n3. Once uploaded, click \"Generate\" and watch your recipe come to life in Everfit!\n\n___________________________________________________________\n\nDrag and drop PDF to generate a recipe\n\n1. Drag a PDF file with a single recipe from your folder and drop it into the prompt box.\n2. Once the upload is complete, click \"Generate\" to convert the content into a formatted recipe.\n\nThe generated recipe will be formatted to match Everfit’s style, ensuring a consistent and ready-to-use recipe collection.",
+      "metadata": {
+        "url": "https://help.everfit.io/en/articles/10221297-generating-recipes-from-pdf",
+        "collection_name": "Collection 11106156",
+        "last_updated": "2025-12-30T03:51:21Z",
+        "author": "Emma",
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "article:10129993",
+      "label": "Generating Workouts from PDF",
+      "kind": "help_article",
+      "summary": "Effortlessly transfer workouts from PDF to Everfit",
+      "content": "Empower coaches to quickly import workout content from other platforms by uploading a PDF file directly into Everfit.\n\n___________________________________________________________\n\nTwo easy ways to generate workouts from PDF:\n\n- Upload a PDF to generate a workout\n- Drag and drop PDF to generate a workout\n\n___________________________________________________________\n\nUpload a PDF to generate a workout\n\n1. Click the “Use PDF” button.\n2. Select a PDF file containing a single workout from your device.\n3. Once the file uploads, click \"Generate\" to see your workout come to life in Everfit!\n\n___________________________________________________________\n\nDrag and drop PDF to generate a workout\n\n1. Simply drag a PDF file with a single workout from your folder and drop it into the prompt box.\n2. Once uploaded, click \"Generate\" to create a workout plan.\n\nThe workout will be formatted to fit Everfit’s style, seamlessly adapting the content from your PDF so it’s consistent and ready to use.",
+      "metadata": {
+        "url": "https://help.everfit.io/en/articles/10129993-generating-workouts-from-pdf",
+        "collection_name": "Collection 11106113",
+        "last_updated": "2024-11-14T08:04:41Z",
+        "author": "Emma",
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "article:10056376",
+      "label": "Introducing: Recipe AI",
+      "kind": "help_article",
+      "summary": "Understanding the powerful Recipe AI",
+      "content": "Say goodbye to hours spent manually crafting recipes for meal plans! With Everfit’s new Recipe AI, you can effortlessly generate personalized recipes tailored to your clients' needs in just a few clicks.\n\nReady to transform your meal planning? Let’s get started!\n\n___________________________________________________________\n\nQuick Start with Recipe AI\n\nFind the Recipe Builder AI in the top-right corner of the Recipe Library. Simply click to open, and you're ready to start creating personalized recipes!\n\nOnboarding Tour\n\nNew to Recipe AI? Our guided Onboarding Tour covers everything you need to know! Just follow each step and click 'Got it' to proceed.\n\n___________________________________________________________\n\nGenerating your Recipes\n\nWith the AI Recipe Builder, creating recipes is a breeze! Simply enter a recipe text or URL into the prompt box. Alternatively, drag and drop or upload a PDF file. Click \"Generate Recipe\" and watch the magic unfold!\n\nFor best results, provide as much detail as possible, including the recipe name, ingredients, instructions, cooking time, servings, and nutrition information.\n\nFine-tuning your recipes\n\nAfter your recipe is generated, review the details and make any customizations needed to ensure it’s perfect for saving and publishing.\n\nSimilar ingredients\n\nIf we find ingredients in your input that don't exactly match but are similar to items in our library, we'll suggest the closest match. However, it's a good idea to double-check that it’s the one you intended.\n\nIf it’s not, just click the Similar icon and choose \"Add the original as a new ingredient.\" This will revert to the original name you provided, allowing you to add it as a new entry.\n\nAdding missing ingredients\n\nIf any ingredient from your recipe is missing in your library, just click 'Add' to include it.\n\nCompleting required fields\n\nIf any essential information is missing (e.g., Nutrition Information), a red indicator will appear, highlighting the fields that need to be completed before saving. Just fill in these fields to save your recipe.\n\nSwap ingredients\n\nIf you want to change an ingredient in the generated recipe, simply click on it and search for a replacement from your library.\n\nStart over\n\nLooking for a fresh start? Click 'Start Over' to reset the generated recipe. Please note that your current work will not be saved if you choose this option.\n\nShare your feedback\n\nAfter generating a recipe, you can share your feedback to help us enhance Recipe AI:\n\n- Click the 'Feedback' button to rate the recipe, provide comments, or suggest improvements.\n\n- If you have any additional questions or insights about the generated recipe, use the 'Tell us more' button to share your thoughts.\n- If you’re happy with the recipe, show your appreciation by clicking 'Like'.\n\nOnce you save your recipe, we’d love to hear your thoughts! Your feedback helps us improve Recipe AI.\n\n- If the generated recipe is perfect, a quick 5-star rating would be greatly appreciated! If your rating is less than 5 stars, we’d love to hear your feedback to help us improve and make it even better.\n\n- If you made any changes to the recipe, let us know what prompted them so we can enhance Recipe AI for an even better experience.\n\n___________________________________________________________\n\nUsage Limit Guidelines\n\nEach workspace has a shared allowance of AI recipes across all users. A usage counter will appear when your workspace reaches 90% of the limit to let you know you’re nearing it.\n\nOnce your workspace hits usage limit, just submit a request for more usage. After we review and approve your request, you’ll receive an email notification, allowing you to continue building your recipes with AI without interruption.\n\nWith Recipe AI, creating custom, high-quality recipes has never been easier. Dive in and let Everfit's Recipe AI manage the details while you enjoy the delicious results!",
+      "metadata": {
+        "url": "https://help.everfit.io/en/articles/10056376-introducing-recipe-ai",
+        "collection_name": "Collection 11106156",
+        "last_updated": "2026-03-20T09:22:09Z",
+        "author": "Emma",
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "article:10172890",
+      "label": "Meta Pixel tracking (coming soon)",
+      "kind": "help_article",
+      "summary": "Enable tracking of user interactions from Facebook and Instagram ads to refine targeting and evaluate campaign performance",
+      "content": "Add your Meta Pixel ID to your workspace to track events on your website. By monitoring conversions, the Meta Pixel provides valuable insights into user behavior, helping you optimize your ad campaigns.\n\n___________________________________________________________\n\nWhat you can track\n\nProvide a comprehensive view of the user journey, from initial interest to purchase, enabling better retargeting, ad optimization, and conversion tracking.\n\n- Page Views (ViewContent): Monitor when users visit the package page to gauge interest in specific offerings and retarget those who view the page but don't take further action.\n- Checkout Initiation (InitiateCheckout): Identify users who start the checkout process but don’t complete it, allowing you to target them with ads that encourage them to finalize their purchase.\n- Payment Info Submission (AddPaymentInfo): Track when users enter their payment details to pinpoint drop-off points and retarget those who abandon the checkout at this stage.\n- Successful Transactions (Purchase): Measure completed purchases to calculate ROI, create lookalike audiences, and optimize ads for higher conversion rates.\n\n___________________________________________________________\n\nAdd Meta Pixel ID\n\nIn the Setup Payment page, you'll find the “Tracking” section. Enter your Pixel ID in the “Meta Pixel ID” field, then click “Confirm” to save it to your workspace.\n\nNote: the Meta Pixel ID is shared between the Coaching and Marketplace workspaces. Any changes made to the Pixel ID, whether added, updated, or removed, will automatically apply to both the Coaching and Marketplace workspaces.\n\n___________________________________________________________\n\nRemove Meta Pixel ID\n\nTo remove the Pixel ID, click the “x” icon. A pop-up will appear asking you to confirm the action:\n\n- Click “Cancel” to cancel the action.\n- Click “Remove” to delete the current Meta Pixel ID.",
+      "metadata": {
+        "url": "https://help.everfit.io/en/articles/10172890-meta-pixel-tracking-coming-soon",
+        "collection_name": "Collection 9970881",
+        "last_updated": "2025-01-03T03:47:52Z",
+        "author": "Emma",
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "article:10182549",
+      "label": "Settings: Social Sharing",
+      "kind": "help_article",
+      "summary": "Set up your social media handles to appear on client screenshots",
+      "content": "Enable coaches to add social media handles to client screenshots and link additional accounts to their profiles for improved brand visibility and online presence.\n\n___________________________________________________________\n\nSet up your social sharing\n\nFrom your account's Settings page, you can find the Social Sharing option to set up all your social media handles.\n\nInstagram\n\nEnter your Instagram username (max 30 characters), and it will appear on client workout result screenshots, allowing clients to tag you on their social media.\n​\n\nOther social media\n\nYou can check the box to fill in your social information by entering your username or the URL of your social profile.\n\nNote: Make sure to use the correct format for the selected social platform.\n\n___________________________________________________________\n\nClient app\n\nAfter completing a workout and taking a screenshot, if the coach has an Instagram username set, the client can tap the message to copy the coach's account name. Otherwise, the coach's account name will not be displayed.",
+      "metadata": {
+        "url": "https://help.everfit.io/en/articles/10182549-settings-social-sharing",
+        "collection_name": "Collection 3155080",
+        "last_updated": "2024-12-02T09:28:54Z",
+        "author": "Emma",
+        "source": "https://help.everfit.io/en/"
+      }
+    },
+    {
+      "id": "article:10032081",
+      "label": "Structured Meal Plan: Copy and paste meal/day/week",
+      "kind": "help_article",
+      "summary": "Easily copy and paste meals to different days, meals, or weeks for your Structured Meal Plan.",
+      "content": "Coaches can easily copy and paste meals to different days, meals, or weeks within the Structured Meal Plan. This feature enhances flexibility and allows for efficient meal planning, making it easier to tailor nutrition programs for clients.\n\n- Copy meal\n- Copy day\n- Copy week\n\n___________________________________________________________\n\nCopy meal\n\nSwitch to Day view, on the day that includes a recipe, hover over a meal category to reveal the \"Copy Meal\" button.\n\nClick the button to open the \"Choose day/meal to paste to\" pop-up.\n\nIn this pop-up, you can select the day and the meal category to which you want to paste the meals. The system will automatically app the recipes from the copied meal category to your chosen category on the selected day.\n\nAdditionally, you have the option to replace any existing meals with the new ones. Simply slide the \"Replace existing meals\" toggle to the right, and then confirm your action by clicking the \"Paste\" button.\n\n___________________________________________________________\n\nCopy day\n\nOn a day that includes a recipe, hovering over the \"Copy Day\" button to copy meals to another day.\n\nClick the \"Copy Day\" button to open the \"Choose day to paste to\" pop-up. Here, you can select the day to which you want to paste the meals. The system will automatically add the recipes from the copied day to your selected day.\n\nYou also have the option to replace existing meals with the new ones. Simply slide the \"Replace existing meals\" toggle to the right and confirm your action by clicking the \"Paste\" button.\n\n___________________________________________________________\n\nCopy week\n\nWhen you hover over the \"Copy Week\" button on a week with recipes, you will be able to copy meals to another week.\n\nClicking the \"Copy Week\" button will open a pop-up titled \"Choose week to paste to,\" where you can select the week to which you want to paste the meals. The recipes from the copied week will be automatically added to your selected week.\n\nIn the pop-up, you can also quickly select options for the next week, the following two weeks, or the next four weeks.\n\nAdditionally, you have the option to replace existing meals with the new ones. Simply slide the \"Replace Existing Meals\" toggle to the right and confirm your action by clicking the \"Paste\" button.",
+      "metadata": {
+        "url": "https://help.everfit.io/en/articles/10032081-structured-meal-plan-copy-and-paste-meal-day-week",
+        "collection_name": "Collection 11106206",
+        "last_updated": "2025-09-09T09:03:06Z",
+        "author": "Emma",
+        "source": "https://help.everfit.io/en/"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:2079376",
+      "relation": "hosts",
+      "summary": "This collection is part of the Everfit Help Center."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:1789451",
+      "relation": "hosts",
+      "summary": "This collection is part of the Everfit Help Center."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:2724256",
+      "relation": "hosts",
+      "summary": "This collection is part of the Everfit Help Center."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:1576912",
+      "relation": "hosts",
+      "summary": "This collection is part of the Everfit Help Center."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:2124384",
+      "relation": "hosts",
+      "summary": "This collection is part of the Everfit Help Center."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:1649397",
+      "relation": "hosts",
+      "summary": "This collection is part of the Everfit Help Center."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:2945594",
+      "relation": "hosts",
+      "summary": "This collection is part of the Everfit Help Center."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:2541271",
+      "relation": "hosts",
+      "summary": "This collection is part of the Everfit Help Center."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:2571710",
+      "relation": "hosts",
+      "summary": "This collection is part of the Everfit Help Center."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:3210719",
+      "relation": "hosts",
+      "summary": "This collection is part of the Everfit Help Center."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:3107328",
+      "relation": "hosts",
+      "summary": "This collection is part of the Everfit Help Center."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:1649429",
+      "relation": "hosts",
+      "summary": "This collection is part of the Everfit Help Center."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:2863885",
+      "relation": "hosts",
+      "summary": "This collection is part of the Everfit Help Center."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:1789337",
+      "relation": "hosts",
+      "summary": "This collection is part of the Everfit Help Center."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:2671104",
+      "relation": "hosts",
+      "summary": "This collection is part of the Everfit Help Center."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:3154659",
+      "relation": "hosts",
+      "summary": "This collection is part of the Everfit Help Center."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:6758136",
+      "relation": "hosts",
+      "summary": "This collection is part of the Everfit Help Center."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:11106113",
+      "relation": "hosts",
+      "summary": "Synthetic collection node created from article metadata."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:11106156",
+      "relation": "hosts",
+      "summary": "Synthetic collection node created from article metadata."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:11106206",
+      "relation": "hosts",
+      "summary": "Synthetic collection node created from article metadata."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:11106217",
+      "relation": "hosts",
+      "summary": "Synthetic collection node created from article metadata."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:11325007",
+      "relation": "hosts",
+      "summary": "Synthetic collection node created from article metadata."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:3155080",
+      "relation": "hosts",
+      "summary": "Synthetic collection node created from article metadata."
+    },
+    {
+      "source": "source:everfit_help_center",
+      "target": "collection:9970881",
+      "relation": "hosts",
+      "summary": "Synthetic collection node created from article metadata."
+    },
+    {
+      "source": "collection:11106217",
+      "target": "article:10172911",
+      "relation": "contains",
+      "summary": "This article belongs to the collection."
+    },
+    {
+      "source": "collection:1649429",
+      "target": "article:10031710",
+      "relation": "contains",
+      "summary": "This article belongs to the collection."
+    },
+    {
+      "source": "collection:11325007",
+      "target": "article:10137176",
+      "relation": "contains",
+      "summary": "This article belongs to the collection."
+    },
+    {
+      "source": "collection:9970881",
+      "target": "article:10172830",
+      "relation": "contains",
+      "summary": "This article belongs to the collection."
+    },
+    {
+      "source": "collection:11106156",
+      "target": "article:10221297",
+      "relation": "contains",
+      "summary": "This article belongs to the collection."
+    },
+    {
+      "source": "article:10221297",
+      "target": "article:10056376",
+      "relation": "related_to",
+      "summary": "Related article suggested by the help center."
+    },
+    {
+      "source": "article:10221297",
+      "target": "article:10129993",
+      "relation": "related_to",
+      "summary": "Related article suggested by the help center."
+    },
+    {
+      "source": "collection:11106113",
+      "target": "article:10129993",
+      "relation": "contains",
+      "summary": "This article belongs to the collection."
+    },
+    {
+      "source": "article:10129993",
+      "target": "article:10221297",
+      "relation": "related_to",
+      "summary": "Related article suggested by the help center."
+    },
+    {
+      "source": "collection:11106156",
+      "target": "article:10056376",
+      "relation": "contains",
+      "summary": "This article belongs to the collection."
+    },
+    {
+      "source": "article:10056376",
+      "target": "article:10221297",
+      "relation": "related_to",
+      "summary": "Related article suggested by the help center."
+    },
+    {
+      "source": "collection:9970881",
+      "target": "article:10172890",
+      "relation": "contains",
+      "summary": "This article belongs to the collection."
+    },
+    {
+      "source": "collection:3155080",
+      "target": "article:10182549",
+      "relation": "contains",
+      "summary": "This article belongs to the collection."
+    },
+    {
+      "source": "collection:11106206",
+      "target": "article:10032081",
+      "relation": "contains",
+      "summary": "This article belongs to the collection."
+    }
+  ]
+}

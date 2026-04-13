@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codex-swarmvault-local-llm"
+version = "0.1.0"
+description = "Everfit Help Center knowledge graph with local Codex API answering"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+codex-swarm = "codex_swarm.cli:main"
+codex-swarm-api = "codex_swarm.api:main"
+codex-swarm-ingest = "codex_swarm.help_center:main"
