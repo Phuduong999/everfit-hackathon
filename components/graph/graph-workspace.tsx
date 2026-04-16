@@ -1,36 +1,21 @@
 "use client";
 
 import { useDeferredValue, useEffect, useState } from "react";
-import {
-  ActionIcon,
-  Alert,
-  Group,
-  Loader,
-  MultiSelect,
-  Paper,
-  SimpleGrid,
-  Stack,
-  Text,
-  TextInput
-} from "@mantine/core";
-import { IconRefresh, IconSearch, IconTopologyFull } from "@tabler/icons-react";
+import { Loader2, RefreshCw, Search } from "lucide-react";
 import { GraphCanvas } from "@/components/graph/graph-canvas";
 import { NodeDetailDrawer } from "@/components/graph/node-detail-drawer";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { buildVisibleGraph, collectNeighborIds } from "@/lib/graph-utils";
-import type { GraphEdge, GraphNode, GraphPayload } from "@/lib/types";
-
-
-const panelStyle = {
-  background: "var(--surface-0)",
-  border: "1px solid var(--line-1)"
-};
-
-const inputStyles = {
-  input: {
-    background: "var(--surface-0)",
-    border: "1px solid var(--line-1)"
-  }
-};
+import type { GraphPayload } from "@/lib/types";
 
 export function GraphWorkspace() {
   const [graph, setGraph] = useState<GraphPayload | null>(null);
@@ -97,87 +82,97 @@ export function GraphWorkspace() {
   const selectedNeighborCount =
     selectedNode === null ? 0 : collectNeighborIds(selectedNode.id, edges).size;
 
-  const kindOptions = Object.entries(graph?.derived.kindCounts ?? {}).map(
-    ([kind, count]) => ({
-      label: `${kind} (${count})`,
-      value: kind
-    })
-  );
+  const kindOptions = Object.entries(graph?.derived.kindCounts ?? {});
 
   return (
-    <>
-      <Stack gap="lg">
-        <Group justify="space-between">
-          <Stack gap={4}>
-            <Text fw={700} size="xl">
-              Knowledge graph
-            </Text>
-            <Text c="dimmed" size="sm">
-              Inspect the relationships behind the grounded answers.
-            </Text>
-          </Stack>
-          <ActionIcon
-            aria-label="Refresh graph"
-            color="blue"
-            onClick={() => void refreshGraph()}
-            size="lg"
-            variant="light"
-          >
-            <IconRefresh size={18} />
-          </ActionIcon>
-        </Group>
+    <div className="space-y-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="space-y-1">
+          <h1 className="text-2xl font-semibold tracking-tight">Knowledge graph</h1>
+          <p className="text-sm text-muted-foreground">
+            Inspect the relationships behind the grounded answers.
+          </p>
+        </div>
+        <Button onClick={() => void refreshGraph()} variant="outline">
+          <RefreshCw className="size-4" />
+          Refresh
+        </Button>
+      </div>
 
-        <SimpleGrid cols={{ base: 1, sm: 3 }} spacing="md">
-          <StatCard label="Nodes" value={graph?.derived.nodeCount ?? 0} />
-          <StatCard label="Edges" value={graph?.derived.edgeCount ?? 0} />
-          <StatCard label="Neighbors" value={selectedNeighborCount} />
-        </SimpleGrid>
+      <div className="grid gap-4 sm:grid-cols-3">
+        <StatCard label="Nodes" value={graph?.derived.nodeCount ?? 0} />
+        <StatCard label="Edges" value={graph?.derived.edgeCount ?? 0} />
+        <StatCard label="Neighbors" value={selectedNeighborCount} />
+      </div>
 
-        <Paper p="lg" radius="lg" style={panelStyle}>
-          <Stack gap="md">
-            <Stack gap={2}>
-              <Text fw={700}>Filters</Text>
-              <Text c="dimmed" size="sm">
-                Search labels, summaries, or metadata, then click a node to inspect it.
-              </Text>
-            </Stack>
+      <Card className="shadow-none">
+        <CardHeader>
+          <CardTitle>Filters</CardTitle>
+          <CardDescription>
+            Search labels, summaries, or metadata, then toggle node kinds.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="relative">
+            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              className="pl-9"
+              onChange={(event) => setSearch(event.currentTarget.value)}
+              placeholder="Search labels, summaries, or metadata"
+              value={search}
+            />
+          </div>
 
-            <SimpleGrid cols={{ base: 1, md: 2 }}>
-              <TextInput
-                leftSection={<IconSearch size={16} />}
-                onChange={(event) => setSearch(event.currentTarget.value)}
-                placeholder="Search labels, summaries, or metadata"
-                styles={inputStyles}
-                value={search}
-              />
-              <MultiSelect
-                clearable
-                data={kindOptions}
-                onChange={setActiveKinds}
-                placeholder="Filter by kind"
-                styles={inputStyles}
-                value={activeKinds}
-              />
-            </SimpleGrid>
-          </Stack>
-        </Paper>
+          <div className="flex flex-wrap gap-2">
+            {kindOptions.map(([kind, count]) => {
+              const active = activeKinds.includes(kind);
+              return (
+                <Button
+                  key={kind}
+                  onClick={() => {
+                    setActiveKinds((current) =>
+                      current.includes(kind)
+                        ? current.filter((value) => value !== kind)
+                        : [...current, kind]
+                    );
+                  }}
+                  variant={active ? "secondary" : "outline"}
+                >
+                  {kind}
+                  <Badge className="ml-1" variant={active ? "default" : "outline"}>
+                    {count}
+                  </Badge>
+                </Button>
+              );
+            })}
+            {activeKinds.length > 0 ? (
+              <Button onClick={() => setActiveKinds([])} variant="ghost">
+                Clear filters
+              </Button>
+            ) : null}
+          </div>
+        </CardContent>
+      </Card>
 
-        {error ? <Alert color="red">{error}</Alert> : null}
+      {error ? (
+        <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-600">
+          {error}
+        </div>
+      ) : null}
 
-        <GraphCanvas
-          edges={visibleGraph.edges}
-          loading={loading}
-          nodes={visibleGraph.nodes}
-          onSelectNode={(nodeId) => setSelectedNodeId(nodeId)}
-          selectedNodeId={selectedNodeId}
-        />
+      <GraphCanvas
+        edges={visibleGraph.edges}
+        loading={loading}
+        nodes={visibleGraph.nodes}
+        onSelectNode={(nodeId) => setSelectedNodeId(nodeId)}
+        selectedNodeId={selectedNodeId}
+      />
 
-        {loading ? (
-          <Group justify="center">
-            <Loader color="blue" />
-          </Group>
-        ) : null}
-      </Stack>
+      {loading ? (
+        <div className="flex justify-center">
+          <Loader2 className="size-5 animate-spin text-muted-foreground" />
+        </div>
+      ) : null}
 
       <NodeDetailDrawer
         node={selectedNode}
@@ -186,7 +181,7 @@ export function GraphWorkspace() {
         opened={selectedNode !== null}
         relationships={selectedRelationships}
       />
-    </>
+    </div>
   );
 }
 
@@ -198,20 +193,11 @@ function StatCard({
   value: number;
 }) {
   return (
-    <Paper p="lg" radius="lg" style={panelStyle}>
-      <Group justify="space-between" wrap="nowrap">
-        <Stack gap={2}>
-          <Text c="dimmed" fw={700} size="xs" tt="uppercase">
-            {label}
-          </Text>
-          <Text fw={800} size="xl">
-            {value.toLocaleString()}
-          </Text>
-        </Stack>
-        <ActionIcon color="blue" size="xl" variant="light">
-          <IconTopologyFull size={20} />
-        </ActionIcon>
-      </Group>
-    </Paper>
+    <Card className="shadow-none">
+      <CardHeader className="pb-2">
+        <CardDescription>{label}</CardDescription>
+        <CardTitle className="text-3xl">{value.toLocaleString()}</CardTitle>
+      </CardHeader>
+    </Card>
   );
 }

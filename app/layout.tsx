@@ -1,60 +1,23 @@
-import "@mantine/core/styles.css";
 import "@/app/globals.css";
 
 import type { Metadata } from "next";
-import { ColorSchemeScript, MantineProvider, createTheme } from "@mantine/core";
-import { IBM_Plex_Mono, Space_Grotesk, Geist } from "next/font/google";
+import { Geist, IBM_Plex_Mono, Source_Serif_4 } from "next/font/google";
 import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
-
-const spaceGrotesk = Space_Grotesk({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-space-grotesk"
+  variable: "--font-sans"
+});
+
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  variable: "--font-serif"
 });
 
 const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-plex-mono"
-});
-
-const theme = createTheme({
-  primaryColor: "blue",
-  defaultRadius: "md",
-  fontFamily: "var(--font-space-grotesk), sans-serif",
-  fontFamilyMonospace: "var(--font-plex-mono), monospace",
-  headings: {
-    fontFamily: "var(--font-space-grotesk), sans-serif"
-  },
-  components: {
-    ActionIcon: {
-      defaultProps: {
-        radius: "md",
-        variant: "default"
-      }
-    },
-    Button: {
-      defaultProps: {
-        radius: "md"
-      }
-    },
-    Card: {
-      defaultProps: {
-        radius: "lg"
-      }
-    },
-    Input: {
-      defaultProps: {
-        radius: "md"
-      }
-    },
-    Paper: {
-      defaultProps: {
-        radius: "lg"
-      }
-    }
-  }
 });
 
 export const metadata: Metadata = {
@@ -68,17 +31,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={cn(spaceGrotesk.variable, plexMono.variable, "font-sans", geist.variable)}
-    >
-      <head>
-        <ColorSchemeScript defaultColorScheme="light" />
-      </head>
-      <body>
-        <MantineProvider theme={theme} defaultColorScheme="light">
-          {children}
-        </MantineProvider>
+    <html lang="en" className={cn(geist.variable, sourceSerif.variable, plexMono.variable)}>
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
+        {children}
       </body>
     </html>
   );

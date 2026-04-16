@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Badge, Group, Skeleton, Stack, Text } from "@mantine/core";
-import { IconPlugConnected, IconPlugConnectedX } from "@tabler/icons-react";
+import { PlugZap, Unplug } from "lucide-react";
 import type { HealthPayload } from "@/lib/types";
-
+import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export function ConnectionIndicator() {
   const [health, setHealth] = useState<HealthPayload | null>(null);
@@ -58,50 +58,30 @@ export function ConnectionIndicator() {
   }, []);
 
   if (!health && !error) {
-    return <Skeleton height={38} radius="md" width={150} />;
+    return <Skeleton className="h-9 w-28 rounded-lg" />;
   }
 
   if (error) {
     return (
-      <Badge
-        color="red"
-        leftSection={<IconPlugConnectedX size={14} />}
-        radius="md"
-        variant="light"
-      >
-        API offline
-      </Badge>
+      <div className="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-600">
+        <Unplug className="size-4" />
+        <span>API offline</span>
+      </div>
     );
   }
 
   return (
-    <Group
-      gap="sm"
-      px="sm"
-      py={6}
-      style={{
-        background: "var(--surface-0)",
-        border: "1px solid var(--line-1)",
-        borderRadius: 12
-      }}
-      wrap="nowrap"
-    >
-      <Badge
-        color="teal"
-        leftSection={<IconPlugConnected size={14} />}
-        radius="md"
-        variant="light"
-      >
+    <div className="inline-flex items-center gap-3 rounded-lg border bg-background px-3 py-2">
+      <Badge className="gap-1" variant="secondary">
+        <PlugZap className="size-3" />
         Live
       </Badge>
-      <Stack gap={0} visibleFrom="md">
-        <Text fw={600} size="sm">
-          {health?.model}
-        </Text>
-        <Text c="dimmed" size="xs">
+      <div className="hidden sm:block">
+        <p className="text-xs font-medium leading-none">{health?.model}</p>
+        <p className="mt-1 text-xs text-muted-foreground">
           {health?.node_count} nodes
-        </Text>
-      </Stack>
-    </Group>
+        </p>
+      </div>
+    </div>
   );
 }

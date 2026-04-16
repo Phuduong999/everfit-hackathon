@@ -41,6 +41,7 @@ class ArticleRecord:
     related_articles: list[dict[str, Any]]
     breadcrumbs: list[dict[str, str]]
     content: str
+    media_assets: list[dict[str, Any]]
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -155,6 +156,7 @@ class EverfitHelpCenterIngestor:
         content = "\n\n".join(
             chunk for chunk in (self._block_to_text(block) for block in blocks) if chunk
         )
+        media_assets = self._extract_media_assets(blocks)
         return ArticleRecord(
             id=str(article["articleId"]),
             title=self._clean_text(article["title"]),
@@ -166,6 +168,7 @@ class EverfitHelpCenterIngestor:
             related_articles=article.get("relatedArticles") or [],
             breadcrumbs=self._extract_breadcrumbs(page_props.get("breadcrumbs") or []),
             content=content,
+            media_assets=media_assets,
         )
 
     def _fetch_page_props(self, url: str) -> dict[str, Any]:
@@ -314,6 +317,7 @@ class EverfitHelpCenterIngestor:
                         "last_updated": article.last_updated,
                         "author": article.author,
                         "source": HELP_CENTER_HOME,
+                        "media_assets": article.media_assets,
                     },
                 }
             )
@@ -396,6 +400,117 @@ class EverfitHelpCenterIngestor:
                         if nested_text:
                             nested.append(nested_text)
         return "\n".join(nested)
+
+    @classmethod
+    def _extract_media_assets(cls, blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        assets: list[dict[str, Any]] = []
+        current_heading = ""
+        for index, block in enumerate(blocks):
+            if not isinstance(block, dict):
+                continue
+            block_type = str(block.get("type", ""))
+            if block_type in {"heading", "subheading"}:
+                heading = cls._clean_text(str(block.get("text", "")))
+                if heading:
+                    current_heading = heading
+            assets.extend(
+                cls._media_assets_from_block(
+                    block=block,
+                    block_index=index,
+                    heading=current_heading,
+                )
+            )
+        return cls._dedupe_media_assets(assets)
+
+    @classmethod
+    def _media_assets_from_block(
+        cls,
+        block: dict[str, Any],
+        block_index: int,
+        heading: str,
+    ) -> list[dict[str, Any]]:
+        assets: list[dict[str, Any]] = []
+        block_type = str(block.get("type", ""))
+        url = cls._media_url_from_block(block)
+        if url and cls._is_media_block(block_type, url):
+            kind = cls._media_kind(block_type, url)
+            asset: dict[str, Any] = {
+                "kind": kind,
+                "url": url,
+                "block_index": block_index,
+            }
+            if heading:
+                asset["heading"] = heading
+            for key in ["width", "height", "alt", "caption", "previewUrl", "thumbnailUrl"]:
+                value = block.get(key)
+                if value not in ("", None, [], {}):
+                    asset[key] = value
+            assets.append(asset)
+
+        for value in block.values():
+            if isinstance(value, dict):
+                assets.extend(
+                    cls._media_assets_from_block(
+                        block=value,
+                        block_index=block_index,
+                        heading=heading,
+                    )
+                )
+            elif isinstance(value, list):
+                for item in value:
+                    if isinstance(item, dict):
+                        assets.extend(
+                            cls._media_assets_from_block(
+                                block=item,
+                                block_index=block_index,
+                                heading=heading,
+                            )
+                        )
+        return assets
+
+    @staticmethod
+    def _media_url_from_block(block: dict[str, Any]) -> str:
+        for key in ["url", "src", "href", "imageUrl", "videoUrl", "originalUrl"]:
+            value = block.get(key)
+            if isinstance(value, str) and value.startswith(("http://", "https://")):
+                return value.strip()
+        return ""
+
+    @staticmethod
+    def _is_media_block(block_type: str, url: str) -> bool:
+        if block_type in {"image", "video", "videoPlayer", "embed", "iframe"}:
+            return True
+        return bool(
+            re.search(
+                r"\.(png|jpe?g|gif|webp|mp4|mov|webm)(\?|$)",
+                url,
+                re.IGNORECASE,
+            )
+        )
+
+    @staticmethod
+    def _media_kind(block_type: str, url: str) -> str:
+        if block_type in {"video", "videoPlayer"} or re.search(
+            r"\.(mp4|mov|webm)(\?|$)",
+            url,
+            re.IGNORECASE,
+        ):
+            return "video"
+        if block_type in {"embed", "iframe"}:
+            return "embed"
+        return "image"
+
+    @staticmethod
+    def _dedupe_media_assets(assets: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        deduped: list[dict[str, Any]] = []
+        seen: set[str] = set()
+        for asset in assets:
+            url = str(asset.get("url", "")).strip()
+            if not url or url in seen:
+                continue
+            seen.add(url)
+            deduped.append(asset)
+        return deduped
 
     @staticmethod
     def _clean_text(text: str) -> str:

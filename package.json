@@ -6,28 +6,43 @@
     "dev": "bun run scripts/dev.ts",
     "dev:web": "bun --bun next dev --hostname 127.0.0.1 --port 3100",
     "dev:api": "python3 -m codex_swarm.api --host 127.0.0.1 --port 8051",
+    "dev:voltagent": "tsx services/voltagent/src/index.ts",
     "build": "bun --bun next build",
+    "build:voltagent": "tsdown services/voltagent/src/index.ts --format esm --out-dir services/voltagent/dist",
     "start:stack": "bun run scripts/start.ts",
     "start": "bun --bun next start --hostname 127.0.0.1 --port 3100",
-    "typecheck": "tsc --noEmit"
+    "start:voltagent": "node services/voltagent/dist/index.mjs",
+    "typecheck": "tsc --noEmit",
+    "benchmark:policy": "python3 scripts/benchmark_ai.py --mode policy",
+    "benchmark:behavioral": "python3 scripts/benchmark_ai.py --mode behavioral",
+    "benchmark:retrieval": "python3 scripts/benchmark_ai.py --mode retrieval",
+    "benchmark:billing": "python3 scripts/benchmark_ai.py --mode billing",
+    "benchmark:ai": "python3 scripts/benchmark_ai.py --mode ask",
+    "ingest:product-graph": "/opt/homebrew/bin/python3.13 -m codex_swarm.product_graph --help-graph data/everfit_help_graph.json --output data/everfit_product_graph.json --crawl-official-sitemap --official-limit 80"
   },
   "dependencies": {
+    "@ai-sdk/openai": "^3.0.52",
     "@base-ui/react": "^1.3.0",
-    "@mantine/core": "latest",
-    "@mantine/hooks": "latest",
-    "@mantine/notifications": "latest",
-    "@tabler/icons-react": "latest",
+    "@voltagent/core": "^2.7.0",
+    "@voltagent/libsql": "^2.1.2",
+    "@voltagent/logger": "^2.0.2",
+    "@voltagent/server-hono": "^2.0.9",
+    "ai": "^6.0.159",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.8.0",
+    "motion": "^12.38.0",
     "next": "latest",
+    "playwright": "^1.59.1",
     "react": "latest",
     "react-dom": "latest",
+    "react-markdown": "^10.1.0",
     "shadcn": "^4.2.0",
     "tailwind-merge": "^3.5.0",
     "tw-animate-css": "^1.4.0",
     "vis-data": "latest",
-    "vis-network": "latest"
+    "vis-network": "latest",
+    "zod": "3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.2.2",
@@ -38,6 +53,8 @@
     "eslint-config-next": "latest",
     "postcss": "^8.5.9",
     "tailwindcss": "^4.2.2",
+    "tsdown": "^0.21.8",
+    "tsx": "^4.21.0",
     "typescript": "latest"
   }
 }

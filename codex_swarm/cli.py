@@ -23,6 +23,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=default_graph_path(),
         help="Path to the SwarmVault JSON file",
     )
+    parser.add_argument(
+        "--product-graph",
+        default="data/everfit_product_graph.json",
+        help="Path to the Everfit product dependency graph JSON file",
+    )
     parser.add_argument("--top-k", type=int, default=4, help="Number of seed nodes to retrieve")
     parser.add_argument("--hops", type=int, default=1, help="Graph expansion depth")
     parser.add_argument(
@@ -51,8 +56,10 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     vault = SwarmVault.from_file(graph_path)
+    product_graph_path = Path(args.product_graph)
+    product_vault = SwarmVault.from_file(product_graph_path) if product_graph_path.exists() else None
     config = LocalLLMConfig.from_env()
-    agent = CodexAgent(vault=vault, llm=LocalLLMClient(config))
+    agent = CodexAgent(vault=vault, llm=LocalLLMClient(config), product_vault=product_vault)
 
     retrieval, prompt = agent.build_prompt(
         user_request=user_request,

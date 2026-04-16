@@ -2,5 +2,5 @@ import { redirect } from "next/navigation";
 
 
 export default function HomePage() {
-  redirect("/chat");
+  redirect("/chat" as never);
 }

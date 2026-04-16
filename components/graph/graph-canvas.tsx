@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Box, Center, Loader, Text } from "@mantine/core";
-import type { GraphEdge, GraphNode } from "@/lib/types";
+import { Loader2 } from "lucide-react";
 import { getNodeVisual, truncateLabel } from "@/lib/graph-utils";
-
+import type { GraphEdge, GraphNode } from "@/lib/types";
 
 type GraphCanvasProps = {
   edges: GraphEdge[];
@@ -59,7 +58,7 @@ export function GraphCanvas({
           },
           font: {
             color: visual.color,
-            face: "var(--font-space-grotesk)"
+            face: "var(--font-sans)"
           },
           mass: node.kind === "knowledge_source" ? 3 : 1,
           shape: node.kind === "knowledge_source" ? "hexagon" : "dot",
@@ -71,7 +70,7 @@ export function GraphCanvas({
         arrows: "to",
         color: {
           color: "rgba(100, 116, 139, 0.26)",
-          highlight: "#2563eb"
+          highlight: "#18181b"
         },
         from: edge.source,
         id: `${edge.source}-${edge.target}-${edge.relation}-${index}`,
@@ -180,45 +179,18 @@ export function GraphCanvas({
   }, [selectedNodeId]);
 
   return (
-    <Box
-      pos="relative"
-      style={{
-        background: "var(--surface-0)",
-        border: "1px solid var(--line-1)",
-        borderRadius: 18,
-        minHeight: 680,
-        overflow: "hidden"
-      }}
-    >
-      <Box
-        ref={containerRef}
-        style={{
-          height: 680,
-          width: "100%"
-        }}
-      />
+    <div className="relative overflow-hidden rounded-xl border bg-card">
+      <div ref={containerRef} className="h-[680px] w-full" />
       {loading ? (
-        <Center
-          style={{
-            backdropFilter: "blur(3px)",
-            background: "rgba(255,255,255,0.72)",
-            inset: 0,
-            position: "absolute"
-          }}
-        >
-          <Loader color="blue" />
-        </Center>
+        <div className="absolute inset-0 flex items-center justify-center bg-background/80 backdrop-blur-sm">
+          <Loader2 className="size-5 animate-spin text-muted-foreground" />
+        </div>
       ) : null}
       {!loading && nodes.length === 0 ? (
-        <Center
-          style={{
-            inset: 0,
-            position: "absolute"
-          }}
-        >
-          <Text c="dimmed">No nodes match the current filters.</Text>
-        </Center>
+        <div className="absolute inset-0 flex items-center justify-center bg-background/90 text-sm text-muted-foreground">
+          No nodes match the current filters.
+        </div>
       ) : null}
-    </Box>
+    </div>
   );
 }

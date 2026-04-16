@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -24,6 +24,10 @@ REFERENCE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 JSON_OBJECT_PATTERN = re.compile(r"\{.*\}", re.DOTALL)
+DETAIL_FOLLOWUP_PATTERN = re.compile(
+    r"\b(detail|in detail|more detail|explain more|tell me more)\b",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -42,6 +46,13 @@ class BuiltContext:
     retrieval_hints: list[str]
     recent_turns: list[ConversationTurn]
     used_memory: bool
+    resolved_topic: str = ""
+    is_topic_switch: bool = False
+    refers_to_previous_topic: bool = False
+    planner_confidence: str = ""
+    planner_source: str = "local"
+    planner_user_intent: str = ""
+    retrieval_facets: list[str] = field(default_factory=list)
 
     def to_payload(self) -> dict[str, Any]:
         return {
@@ -52,6 +63,15 @@ class BuiltContext:
             "carryover_entities": self.carryover_entities,
             "retrieval_hints": self.retrieval_hints,
             "used_memory": self.used_memory,
+            "retrieval_planner": {
+                "resolved_topic": self.resolved_topic,
+                "is_topic_switch": self.is_topic_switch,
+                "refers_to_previous_topic": self.refers_to_previous_topic,
+                "confidence": self.planner_confidence,
+                "source": self.planner_source,
+                "user_intent": self.planner_user_intent,
+                "retrieval_facets": self.retrieval_facets,
+            },
             "turn_count": len(self.recent_turns),
             "recent_turns": [
                 {
@@ -77,6 +97,15 @@ class BuiltContext:
             parts.append(
                 "Retrieval hints: " + "; ".join(self.retrieval_hints)
             )
+        if self.resolved_topic:
+            parts.append(f"Planner resolved topic: {self.resolved_topic}")
+        if self.planner_confidence:
+            parts.append(f"Planner confidence: {self.planner_confidence}")
+        if self.planner_user_intent:
+            parts.append(f"Planner user intent: {self.planner_user_intent}")
+        if self.retrieval_facets:
+            parts.append("Planner retrieval facets:")
+            parts.extend(f"- {facet}" for facet in self.retrieval_facets)
         if self.recent_turns:
             parts.append("Recent turns:")
             parts.extend(
@@ -243,6 +272,88 @@ class ConversationContextBuilder:
             for turn in turns[-self.history_window :]
         ]
 
+        if session_id:
+            try:
+                planner_payload = self._run_thread_planner(
+                    current_query=normalized_query,
+                    recent_turns=recent_turns,
+                    session_id=session_id,
+                )
+                standalone_query = (
+                    str(planner_payload.get("retrieval_query", "")).strip()
+                    or normalized_query
+                )
+                resolved_topic = str(
+                    planner_payload.get("resolved_topic", "")
+                ).strip()
+                is_topic_switch = self._coerce_bool(
+                    planner_payload.get("is_topic_switch", False)
+                )
+                refers_to_previous_topic = self._coerce_bool(
+                    planner_payload.get("refers_to_previous_topic", False)
+                )
+                planner_confidence = str(
+                    planner_payload.get("confidence", "")
+                ).strip()
+                planner_user_intent = str(
+                    planner_payload.get("user_intent", "")
+                ).strip()
+                retrieval_facets = self._normalize_string_list(
+                    planner_payload.get("retrieval_facets")
+                )
+                if not retrieval_facets or not planner_user_intent:
+                    facet_payload = self._run_facet_builder(
+                        current_query=normalized_query,
+                        retrieval_query=standalone_query,
+                        resolved_topic=resolved_topic,
+                        recent_turns=recent_turns,
+                    )
+                    if not planner_user_intent:
+                        planner_user_intent = str(
+                            facet_payload.get("user_intent", "")
+                        ).strip()
+                    if not retrieval_facets:
+                        retrieval_facets = self._normalize_string_list(
+                            facet_payload.get("retrieval_facets")
+                        )
+                retrieval_hints = []
+                if resolved_topic:
+                    retrieval_hints.append(f"Resolved topic: {resolved_topic}")
+                if refers_to_previous_topic:
+                    retrieval_hints.append("Planner used previous thread topic")
+                if is_topic_switch:
+                    retrieval_hints.append("Planner detected a topic switch")
+                if retrieval_facets:
+                    retrieval_hints.append(
+                        f"Planner split retrieval into {len(retrieval_facets)} facet(s)"
+                    )
+                used_memory = (
+                    standalone_query != normalized_query
+                    or refers_to_previous_topic
+                    or bool(resolved_topic)
+                    or bool(retrieval_facets)
+                    or bool(recent_turns)
+                )
+                return BuiltContext(
+                    session_id=session_id,
+                    current_query=normalized_query,
+                    standalone_query=standalone_query,
+                    conversation_summary=self._fallback_summary(recent_turns),
+                    carryover_entities=self._carryover_candidates(recent_turns),
+                    retrieval_hints=retrieval_hints,
+                    recent_turns=recent_turns,
+                    used_memory=used_memory,
+                    resolved_topic=resolved_topic,
+                    is_topic_switch=is_topic_switch,
+                    refers_to_previous_topic=refers_to_previous_topic,
+                    planner_confidence=planner_confidence,
+                    planner_source="codex-thread",
+                    planner_user_intent=planner_user_intent,
+                    retrieval_facets=retrieval_facets,
+                )
+            except RuntimeError:
+                pass
+
         if not recent_turns:
             return BuiltContext(
                 session_id=session_id,
@@ -253,6 +364,7 @@ class ConversationContextBuilder:
                 retrieval_hints=[],
                 recent_turns=[],
                 used_memory=False,
+                planner_source="none",
             )
 
         try:
@@ -272,6 +384,19 @@ class ConversationContextBuilder:
             retrieval_hints = self._normalize_string_list(
                 llm_payload.get("retrieval_hints")
             )
+            heuristic_followup = self._heuristic_followup_query(
+                current_query=normalized_query,
+                recent_turns=recent_turns,
+            )
+            if heuristic_followup:
+                standalone_query = heuristic_followup
+            if self._looks_contextual(normalized_query):
+                previous_context = self._previous_user_context(recent_turns)
+                if previous_context and previous_context.lower() not in standalone_query.lower():
+                    standalone_query = (
+                        f"{standalone_query} Context from previous user turn: {previous_context}"
+                    )
+                    retrieval_hints.append(f"Previous user turn: {previous_context}")
             used_memory = (
                 standalone_query != normalized_query
                 or bool(conversation_summary)
@@ -322,6 +447,117 @@ class ConversationContextBuilder:
                 },
             ],
             temperature=0.0,
+            reasoning_effort="medium",
+            model=self.llm.config.planner_model or None,
+        )
+        return self._parse_json_object(response)
+
+    def _run_thread_planner(
+        self,
+        current_query: str,
+        recent_turns: list[ConversationTurn],
+        session_id: str,
+    ) -> dict[str, Any]:
+        payload = self.llm.planner(
+            thread_id=session_id,
+            ephemeral=False,
+            reasoning_effort="high",
+            model=self.llm.config.planner_model or None,
+            context={
+                "fallback_retrieval_query": current_query,
+                "recent_turns": [
+                    {"role": turn.role, "content": turn.content}
+                    for turn in recent_turns
+                ],
+                "sources": [],
+            },
+            messages=[
+                {
+                    "role": "system",
+                    "content": (
+                        "Plan retrieval for an Everfit product Q&A thread. "
+                        "First explain the user's intent to yourself, then produce an English retrieval query. "
+                        "Users may mix Vietnamese and English, use typos, or write product words like assign/client/autoflow in English inside Vietnamese sentences. "
+                        "Translate Vietnamese intent into concise Everfit help-center search terms before retrieval. "
+                        "Use prior thread memory only to resolve pronouns or vague follow-ups. "
+                        "If the current user explicitly names a different feature or workflow, "
+                        "treat it as a topic switch and focus the retrieval query on the new feature. "
+                        "If the user is implicitly asking for conditions, limits, edge cases, package dependencies, "
+                        "or status outcomes, split retrieval into 2-4 short evidence facets instead of one broad search. "
+                        "For example, an Autoflow capacity question with package or status conditions should separate "
+                        "the large-group Autoflow example, package or seat constraints, and resulting client statuses. "
+                        "Use Everfit help-center workflow language when it improves recall. "
+                        "Examples: package purchases + client slots full + waiting activation usually map to "
+                        "'Understanding the Purchase Process'; "
+                        "Pending vs Waiting Activation usually maps to client status or segment-definition docs such as "
+                        "'Client List: Filter and segment clients'. "
+                        "Return strict JSON only, using this exact shape and key names: "
+                        "{\"resolved_topic\":\"string\",\"is_topic_switch\":true,\"refers_to_previous_topic\":false,"
+                        "\"retrieval_query\":\"string\",\"retrieval_facets\":[\"string\"],"
+                        "\"confidence\":\"low|medium|high\",\"user_intent\":\"string\"}. "
+                        "retrieval_facets is required even when empty. "
+                        "For the Autoflow/package/status example, retrieval_facets should look like: "
+                        "[\"large-group autoflow examples 100 or 1000 clients\","
+                        "\"understanding package purchase process waiting activation client slots\","
+                        "\"pending invited client status\"]."
+                    ),
+                },
+                {
+                    "role": "user",
+                    "content": current_query,
+                }
+            ],
+        )
+        if not isinstance(payload, dict):
+            raise RuntimeError(f"Planner payload must be an object: {payload}")
+        return payload
+
+    def _run_facet_builder(
+        self,
+        current_query: str,
+        retrieval_query: str,
+        resolved_topic: str,
+        recent_turns: list[ConversationTurn],
+    ) -> dict[str, Any]:
+        prompt = {
+            "current_query": current_query,
+            "resolved_topic": resolved_topic,
+            "retrieval_query": retrieval_query,
+            "recent_turns": [
+                {"role": turn.role, "content": turn.content}
+                for turn in recent_turns
+            ],
+            "return_schema": {
+                "user_intent": "string",
+                "retrieval_facets": ["string"],
+            },
+        }
+        response = self.llm.chat(
+            [
+                {
+                    "role": "system",
+                    "content": (
+                        "Decompose an Everfit product Q&A request into evidence facets. "
+                        "Return strict JSON only. "
+                        "Use retrieval_facets to split condition-heavy questions into 2-4 short, self-contained English searches. "
+                        "If the question is simple, retrieval_facets may be an empty list. "
+                        "For Autoflow capacity questions with package or status conditions, separate the scale example, "
+                        "package or seat constraints, and resulting client statuses. "
+                        "Each facet must stand on its own without depending on the main retrieval_query for missing nouns."
+                        "Use Everfit help-center workflow language when useful for recall. "
+                        "Examples: package purchase + waiting activation + slots full -> 'Understanding the Purchase Process'; "
+                        "Pending vs Waiting Activation -> client status or segment-definition docs such as "
+                        "'Client List: Filter and segment clients'."
+                    ),
+                },
+                {
+                    "role": "user",
+                    "content": json.dumps(prompt, ensure_ascii=False, indent=2),
+                },
+            ],
+            temperature=0.0,
+            reasoning_effort="high",
+            model=self.llm.config.planner_model or None,
         )
         return self._parse_json_object(response)
 
@@ -338,8 +574,17 @@ class ConversationContextBuilder:
         standalone_query = current_query
         retrieval_hints: list[str] = []
         if last_user_turn and self._looks_contextual(current_query):
-            standalone_query = f"{current_query} Context from previous user turn: {last_user_turn}"
+            assistant_turn = self._previous_assistant_context(recent_turns)
+            standalone_query = self._heuristic_followup_query(
+                current_query=current_query,
+                recent_turns=recent_turns,
+            ) or self._merge_followup_with_previous(
+                current_query=current_query,
+                previous_user_turn=last_user_turn,
+            )
             retrieval_hints.append(f"Previous user turn: {last_user_turn}")
+            if assistant_turn:
+                retrieval_hints.append(f"Previous assistant turn: {assistant_turn}")
 
         return BuiltContext(
             session_id=session_id,
@@ -378,6 +623,14 @@ class ConversationContextBuilder:
         return normalized[:8]
 
     @staticmethod
+    def _coerce_bool(value: Any) -> bool:
+        if isinstance(value, bool):
+            return value
+        if isinstance(value, str):
+            return value.strip().lower() in {"1", "true", "yes", "on"}
+        return bool(value)
+
+    @staticmethod
     def _trim(text: str, max_chars: int = 320) -> str:
         compact = " ".join(text.split()).strip()
         if len(compact) <= max_chars:
@@ -402,6 +655,47 @@ class ConversationContextBuilder:
                 if compact and compact not in candidates:
                     candidates.append(compact)
         return candidates[:6]
+
+    @staticmethod
+    def _previous_user_context(recent_turns: list[ConversationTurn]) -> str:
+        previous_user_turns = [
+            turn.content for turn in recent_turns if turn.role == "user"
+        ]
+        if not previous_user_turns:
+            return ""
+        return ConversationContextBuilder._trim(previous_user_turns[-1], 180)
+
+    @staticmethod
+    def _previous_assistant_context(recent_turns: list[ConversationTurn]) -> str:
+        previous_assistant_turns = [
+            turn.content for turn in recent_turns if turn.role == "assistant"
+        ]
+        if not previous_assistant_turns:
+            return ""
+        return ConversationContextBuilder._trim(previous_assistant_turns[-1], 180)
+
+    @staticmethod
+    def _merge_followup_with_previous(current_query: str, previous_user_turn: str) -> str:
+        if DETAIL_FOLLOWUP_PATTERN.search(current_query) and REFERENCE_PATTERN.search(current_query):
+            return (
+                f"Explain in detail: {previous_user_turn}"
+            )
+        return f"{current_query} Context from previous user turn: {previous_user_turn}"
+
+    @staticmethod
+    def _heuristic_followup_query(
+        current_query: str,
+        recent_turns: list[ConversationTurn],
+    ) -> str:
+        if not (DETAIL_FOLLOWUP_PATTERN.search(current_query) and REFERENCE_PATTERN.search(current_query)):
+            return ""
+        assistant_context = ConversationContextBuilder._previous_assistant_context(recent_turns)
+        if assistant_context and "autoflow" in assistant_context.lower():
+            return "Explain in detail how Autoflow automates client delivery and recurring coaching workflows with minimal effort"
+        user_context = ConversationContextBuilder._previous_user_context(recent_turns)
+        if user_context:
+            return f"Explain in detail: {user_context}"
+        return ""
 
     @staticmethod
     def _looks_contextual(query: str) -> bool:

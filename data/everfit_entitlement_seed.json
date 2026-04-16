@@ -1,0 +1,190 @@
+{
+  "sources": [
+    {
+      "id": "source_doc:everfit_pricing",
+      "title": "Everfit Pricing",
+      "url": "https://everfit.io/pricing/",
+      "source_type": "pricing",
+      "source": "https://everfit.io/",
+      "summary": "Official Everfit pricing page used as the highest-priority public entitlement source for plan, add-on, client tier, and usage-based billing facts."
+    },
+    {
+      "id": "source_doc:help_payment_packages_collection",
+      "title": "Payment & Packages",
+      "url": "https://help.everfit.io/en/collections/3210719-payment-packages",
+      "source_type": "billing_article",
+      "source": "https://help.everfit.io/en/",
+      "summary": "Official Help Center collection for Payment & Packages workflows, analytics, setup, package settings, sequences, and general billing information."
+    },
+    {
+      "id": "source_doc:help_sequences_intro",
+      "title": "Introducing Sequences: an Automation for Payment Packages",
+      "url": "https://help.everfit.io/en/articles/6047264-introducing-sequences-an-automation-for-payment-packages",
+      "source_type": "billing_article",
+      "source": "https://help.everfit.io/en/",
+      "summary": "Official Help Center article describing Sequences access requirements and sequence asset limits for Payment Packages."
+    },
+    {
+      "id": "source_doc:help_automation_pricing",
+      "title": "Automation Pricing",
+      "url": "https://help.everfit.io/en/articles/5482654-automation-pricing",
+      "source_type": "billing_article",
+      "source": "https://help.everfit.io/en/",
+      "summary": "Official Help Center article describing usage-based Automation/Autoflow pricing tiers."
+    },
+    {
+      "id": "source_doc:help_zapier_pricing",
+      "title": "Zapier Integration Pricing",
+      "url": "https://help.everfit.io/en/articles/8544187-zapier-integration-pricing",
+      "source_type": "billing_article",
+      "source": "https://help.everfit.io/en/",
+      "summary": "Official Help Center article describing Zapier Integration task tiers, task-limit behavior, and on-demand overage pricing."
+    }
+  ],
+  "facts": [
+    {
+      "id": "fact:pricing_starter_client_limit",
+      "claim": "Starter is the entry Everfit plan and is capped at up to 5 clients according to the official pricing page.",
+      "fact_type": "limit",
+      "source_id": "source_doc:everfit_pricing",
+      "feature_ids": ["feature:client_management"],
+      "entitlement_ids": ["entitlement:starter_plan"],
+      "review_status": "needs_review"
+    },
+    {
+      "id": "fact:pricing_pro_client_tiers",
+      "claim": "Pro is positioned for growing coaches and small teams and uses selectable client tiers on the official pricing page.",
+      "fact_type": "billing",
+      "source_id": "source_doc:everfit_pricing",
+      "feature_ids": ["feature:client_management", "feature:team_sharing"],
+      "entitlement_ids": ["entitlement:pro_plan"],
+      "review_status": "needs_review"
+    },
+    {
+      "id": "fact:pricing_studio_client_tiers",
+      "claim": "Studio is positioned for established online coaching businesses, studios, and gyms and uses selectable client tiers on the official pricing page.",
+      "fact_type": "billing",
+      "source_id": "source_doc:everfit_pricing",
+      "feature_ids": ["feature:client_management", "feature:team_sharing"],
+      "entitlement_ids": ["entitlement:studio_plan"],
+      "review_status": "needs_review"
+    },
+    {
+      "id": "fact:pricing_enterprise_client_scale",
+      "claim": "Enterprise is the pricing path for organizations with 500 or more clients and includes API integrations according to the official pricing page.",
+      "fact_type": "billing",
+      "source_id": "source_doc:everfit_pricing",
+      "feature_ids": ["feature:client_management", "feature:api_integrations"],
+      "entitlement_ids": ["entitlement:enterprise_plan"],
+      "review_status": "needs_review"
+    },
+    {
+      "id": "fact:pricing_automation_usage_billing",
+      "claim": "Automation/Autoflow is billed as an add-on by actual usage, based on the number of clients who participated in an active Autoflow during the past month.",
+      "fact_type": "billing",
+      "source_id": "source_doc:everfit_pricing",
+      "feature_ids": ["feature:autoflow"],
+      "entitlement_ids": ["entitlement:automation_add_on"],
+      "review_status": "needs_review"
+    },
+    {
+      "id": "fact:pricing_on_demand_collection_entitlement",
+      "claim": "On-Demand Collections are included with Studio or can be purchased as an add-on according to official Everfit pricing sources.",
+      "fact_type": "billing",
+      "source_id": "source_doc:everfit_pricing",
+      "feature_ids": ["feature:on_demand_collections"],
+      "entitlement_ids": ["entitlement:studio_plan", "entitlement:on_demand_collections_add_on"],
+      "review_status": "needs_review"
+    },
+    {
+      "id": "fact:pricing_payments_packages_add_on",
+      "claim": "Payments & Packages are modeled as an add-on entitlement in the official pricing source.",
+      "fact_type": "billing",
+      "source_id": "source_doc:everfit_pricing",
+      "feature_ids": ["feature:payment_packages"],
+      "entitlement_ids": ["entitlement:payments_packages_add_on"],
+      "review_status": "needs_review"
+    },
+    {
+      "id": "fact:pricing_meal_plans_recipe_books_add_on",
+      "claim": "Meal Plans & Recipe Books are modeled as an add-on entitlement in the official pricing source.",
+      "fact_type": "billing",
+      "source_id": "source_doc:everfit_pricing",
+      "feature_ids": ["feature:meal_plans"],
+      "entitlement_ids": ["entitlement:meal_plans_recipe_books_add_on"],
+      "review_status": "needs_review"
+    },
+    {
+      "id": "fact:payment_packages_collection_scope",
+      "claim": "The Payment & Packages Help Center collection is the support source for setup, package settings, package analytics, payment requests, free trials, sequences, and general payment workflows.",
+      "fact_type": "workflow",
+      "source_id": "source_doc:help_payment_packages_collection",
+      "feature_ids": ["feature:payment_packages", "feature:sequences"],
+      "entitlement_ids": ["entitlement:payments_packages_add_on"],
+      "review_status": "extracted"
+    },
+    {
+      "id": "fact:sequences_requires_payments_packages",
+      "claim": "Access to Sequences requires the workspace to have the Payment & Package add-on enabled according to the Help Center sequence documentation.",
+      "fact_type": "billing",
+      "source_id": "source_doc:help_sequences_intro",
+      "feature_ids": ["feature:sequences", "feature:payment_packages"],
+      "entitlement_ids": ["entitlement:payments_packages_add_on"],
+      "review_status": "needs_review"
+    },
+    {
+      "id": "fact:sequences_asset_types",
+      "claim": "A Sequence can include assets such as Autoflow, Resource Collection, On-demand Program, Forum, Program, and Workout Collection according to the Help Center sequence documentation.",
+      "fact_type": "workflow",
+      "source_id": "source_doc:help_sequences_intro",
+      "feature_ids": ["feature:sequences", "feature:autoflow", "feature:on_demand_collections", "feature:on_demand_programs", "feature:community_forums"],
+      "entitlement_ids": ["entitlement:payments_packages_add_on"],
+      "review_status": "extracted"
+    },
+    {
+      "id": "fact:sequences_one_autoflow_limit",
+      "claim": "A Sequence supports only one Autoflow according to the Help Center sequence documentation.",
+      "fact_type": "limit",
+      "source_id": "source_doc:help_sequences_intro",
+      "feature_ids": ["feature:sequences", "feature:autoflow"],
+      "entitlement_ids": ["entitlement:payments_packages_add_on"],
+      "review_status": "needs_review"
+    },
+    {
+      "id": "fact:sequences_resource_collection_limit",
+      "claim": "A Sequence supports up to 10 Resource Collections according to the Help Center sequence documentation.",
+      "fact_type": "limit",
+      "source_id": "source_doc:help_sequences_intro",
+      "feature_ids": ["feature:sequences", "feature:on_demand_collections"],
+      "entitlement_ids": ["entitlement:payments_packages_add_on"],
+      "review_status": "needs_review"
+    },
+    {
+      "id": "fact:automation_help_usage_billing",
+      "claim": "Automation pricing is usage-based and tied to clients who use Autoflow during the billing period according to the Help Center automation pricing source.",
+      "fact_type": "billing",
+      "source_id": "source_doc:help_automation_pricing",
+      "feature_ids": ["feature:autoflow"],
+      "entitlement_ids": ["entitlement:automation_add_on"],
+      "review_status": "needs_review"
+    },
+    {
+      "id": "fact:zapier_task_limit_behavior",
+      "claim": "When the Zapier Integration task limit is reached, new Zaps are not activated until the task limit resets at the beginning of the next billing period.",
+      "fact_type": "limit",
+      "source_id": "source_doc:help_zapier_pricing",
+      "feature_ids": ["feature:zapier_integration"],
+      "entitlement_ids": ["entitlement:zapier_integration_tier"],
+      "review_status": "needs_review"
+    },
+    {
+      "id": "fact:zapier_overage_pricing",
+      "claim": "Zapier Integration supports on-demand overage pricing for usage beyond the selected task tier according to the Help Center pricing source.",
+      "fact_type": "billing",
+      "source_id": "source_doc:help_zapier_pricing",
+      "feature_ids": ["feature:zapier_integration"],
+      "entitlement_ids": ["entitlement:zapier_integration_tier"],
+      "review_status": "needs_review"
+    }
+  ]
+}

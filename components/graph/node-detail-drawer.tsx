@@ -1,20 +1,18 @@
 "use client";
 
-import {
-  Accordion,
-  Anchor,
-  Badge,
-  Divider,
-  Drawer,
-  Group,
-  List,
-  ScrollArea,
-  Stack,
-  Text
-} from "@mantine/core";
-import { IconExternalLink, IconLink } from "@tabler/icons-react";
+import { ExternalLink, Link2 } from "lucide-react";
 import type { GraphEdge, GraphNode } from "@/lib/types";
-
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle
+} from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 
 type RelationshipItem = {
   edge: GraphEdge;
@@ -37,143 +35,135 @@ export function NodeDetailDrawer({
   relationships
 }: NodeDetailDrawerProps) {
   return (
-    <Drawer
-      onClose={onClose}
-      opened={opened}
-      padding="lg"
-      position="right"
-      radius="md"
-      scrollAreaComponent={ScrollArea.Autosize}
-      size="md"
-      styles={{
-        content: {
-          background: "var(--surface-0)"
-        },
-        header: {
-          background: "var(--surface-0)",
-          borderBottom: "1px solid var(--line-1)"
+    <Sheet
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) {
+          onClose();
         }
       }}
-      title={
-        <Stack gap={4}>
-          <Group gap="xs">
-            <Text fw={800}>{node?.label ?? "Node details"}</Text>
-            {node ? (
-              <Badge color="blue" radius="md" variant="light">
-                {node.kind}
-              </Badge>
-            ) : null}
-          </Group>
-          {node ? <Text c="dimmed" size="sm">{node.id}</Text> : null}
-        </Stack>
-      }
+      open={opened}
     >
-      {node ? (
-        <Stack gap="lg">
-          <Text>{node.summary}</Text>
+      <SheetContent className="w-full max-w-xl p-0" side="right">
+        <SheetHeader className="border-b px-6 py-4 text-left">
+          <div className="flex items-center gap-2">
+            <SheetTitle>{node?.label ?? "Node details"}</SheetTitle>
+            {node ? <Badge variant="outline">{node.kind}</Badge> : null}
+          </div>
+          <SheetDescription>{node?.id ?? "Select a node to inspect it."}</SheetDescription>
+        </SheetHeader>
 
-          <Accordion defaultValue={["metadata", "relationships"]} multiple>
-            <Accordion.Item value="metadata">
-              <Accordion.Control>Metadata</Accordion.Control>
-              <Accordion.Panel>
-                <Stack gap="xs">
-                  {Object.entries(node.metadata).length === 0 ? (
-                    <Text c="dimmed" size="sm">
-                      No metadata attached to this node.
-                    </Text>
-                  ) : null}
+        {node ? (
+          <div className="space-y-6 overflow-y-auto px-6 py-5">
+            <section className="space-y-2">
+              <h3 className="text-sm font-medium">Summary</h3>
+              <p className="text-sm leading-6 text-muted-foreground">{node.summary}</p>
+            </section>
 
+            <Separator />
+
+            <section className="space-y-3">
+              <h3 className="text-sm font-medium">Metadata</h3>
+              {Object.entries(node.metadata).length === 0 ? (
+                <p className="text-sm text-muted-foreground">
+                  No metadata attached to this node.
+                </p>
+              ) : (
+                <div className="space-y-3">
                   {Object.entries(node.metadata).map(([key, value]) => {
                     const renderedValue =
                       typeof value === "string" ? value : JSON.stringify(value);
                     const isUrl = typeof value === "string" && value.startsWith("http");
 
                     return (
-                      <Stack gap={2} key={key}>
-                        <Text c="dimmed" fw={700} size="xs" tt="uppercase">
+                      <div className="rounded-lg border p-3" key={key}>
+                        <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
                           {key}
-                        </Text>
+                        </p>
                         {isUrl ? (
-                          <Anchor href={renderedValue} rel="noreferrer" target="_blank">
-                            <Group gap={4}>
-                              <span>{renderedValue}</span>
-                              <IconExternalLink size={14} />
-                            </Group>
-                          </Anchor>
+                          <a
+                            className="mt-2 inline-flex items-center gap-1 text-sm text-primary underline-offset-4 hover:underline"
+                            href={renderedValue}
+                            rel="noreferrer"
+                            target="_blank"
+                          >
+                            {renderedValue}
+                            <ExternalLink className="size-3.5" />
+                          </a>
                         ) : (
-                          <Text size="sm">{renderedValue}</Text>
+                          <p className="mt-2 break-words text-sm">{renderedValue}</p>
                         )}
-                        <Divider />
-                      </Stack>
+                      </div>
                     );
                   })}
-                </Stack>
-              </Accordion.Panel>
-            </Accordion.Item>
+                </div>
+              )}
+            </section>
 
-            <Accordion.Item value="relationships">
-              <Accordion.Control>
-                Relationships ({relationships.length})
-              </Accordion.Control>
-              <Accordion.Panel>
-                {relationships.length === 0 ? (
-                  <Text c="dimmed" size="sm">
-                    No connected edges for this node.
-                  </Text>
-                ) : (
-                  <List spacing="sm">
-                    {relationships.map(({ edge, relatedNode }) => (
-                      <List.Item
-                        key={`${edge.source}-${edge.target}-${edge.relation}`}
-                        icon={<IconLink size={14} />}
-                      >
-                        <Stack gap={4}>
-                          <Group gap="xs">
-                            <Badge color="gray" radius="md" variant="light">
-                              {edge.relation}
-                            </Badge>
-                            {relatedNode ? (
-                              <Anchor
-                                component="button"
-                                onClick={() => onOpenNode(relatedNode.id)}
-                                size="sm"
-                              >
-                                {relatedNode.label}
-                              </Anchor>
-                            ) : (
-                              <Text size="sm">{edge.source === node.id ? edge.target : edge.source}</Text>
+            <Separator />
+
+            <section className="space-y-3">
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="text-sm font-medium">Relationships</h3>
+                <Badge variant="secondary">{relationships.length}</Badge>
+              </div>
+              {relationships.length === 0 ? (
+                <p className="text-sm text-muted-foreground">
+                  No connected edges for this node.
+                </p>
+              ) : (
+                <div className="space-y-3">
+                  {relationships.map(({ edge, relatedNode }) => (
+                    <div className="rounded-lg border p-3" key={`${edge.source}-${edge.target}-${edge.relation}`}>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge variant="outline">{edge.relation}</Badge>
+                        {relatedNode ? (
+                          <button
+                            className={cn(
+                              buttonVariants({ variant: "link", size: "sm" }),
+                              "h-auto px-0 py-0"
                             )}
-                          </Group>
-                          {edge.summary ? (
-                            <Text c="dimmed" size="sm">
-                              {edge.summary}
-                            </Text>
-                          ) : null}
-                        </Stack>
-                      </List.Item>
-                    ))}
-                  </List>
-                )}
-              </Accordion.Panel>
-            </Accordion.Item>
+                            onClick={() => onOpenNode(relatedNode.id)}
+                            type="button"
+                          >
+                            <Link2 className="size-3.5" />
+                            {relatedNode.label}
+                          </button>
+                        ) : (
+                          <span className="text-sm">
+                            {edge.source === node.id ? edge.target : edge.source}
+                          </span>
+                        )}
+                      </div>
+                      {edge.summary ? (
+                        <p className="mt-2 text-sm text-muted-foreground">{edge.summary}</p>
+                      ) : null}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
 
-            <Accordion.Item value="content">
-              <Accordion.Control>Content excerpt</Accordion.Control>
-              <Accordion.Panel>
-                {node.content ? (
-                  <Text style={{ whiteSpace: "pre-wrap" }}>{node.content}</Text>
-                ) : (
-                  <Text c="dimmed" size="sm">
-                    No long-form content stored for this node.
-                  </Text>
-                )}
-              </Accordion.Panel>
-            </Accordion.Item>
-          </Accordion>
-        </Stack>
-      ) : (
-        <Text c="dimmed">Select a node on the graph to inspect it.</Text>
-      )}
-    </Drawer>
+            <Separator />
+
+            <section className="space-y-2">
+              <h3 className="text-sm font-medium">Content excerpt</h3>
+              {node.content ? (
+                <p className="whitespace-pre-wrap text-sm leading-6 text-muted-foreground">
+                  {node.content}
+                </p>
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  No long-form content stored for this node.
+                </p>
+              )}
+            </section>
+          </div>
+        ) : (
+          <div className="px-6 py-5 text-sm text-muted-foreground">
+            Select a node on the graph to inspect it.
+          </div>
+        )}
+      </SheetContent>
+    </Sheet>
   );
 }

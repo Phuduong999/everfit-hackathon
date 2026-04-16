@@ -4,3 +4,30 @@ node_modules
 bun.lock
 dist
 coverage
+.omx/
+.voltagent/
+services/voltagent/dist/
+.runtime/browser-demo/
+
+# Python
+__pycache__/
+*.pyc
+
+# Database / session data
+data/session_memory.sqlite
+data/session_memory.sqlite-shm
+data/session_memory.sqlite-wal
+
+# Logs
+excalidraw.log
+*.log
+
+# Build artifacts
+tsconfig.tsbuildinfo
+
+# Playwright
+.playwright-cli/
+
+# Environment
+.env
+.env.local

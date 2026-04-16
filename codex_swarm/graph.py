@@ -16,21 +16,70 @@ STOPWORDS = {
     "are",
     "can",
     "do",
+    "everfit",
     "for",
     "how",
     "i",
     "in",
     "is",
     "my",
+    "me",
     "of",
     "on",
     "or",
+    "write",
     "the",
+    "today",
     "to",
     "with",
+    "about",
+    "at",
+    "once",
+    "what",
+    "when",
+    "where",
+    "who",
     "you",
     "your",
 }
+
+SYNONYMS = {
+    "many": {"multiple", "bulk"},
+    "bulk": {"multiple"},
+    "clients": {"client"},
+    "client": {"clients"},
+    "crypto": {"payment", "payments"},
+    "food": {"meal", "meals"},
+    "foods": {"meal", "meals"},
+    "generate": {"generator", "generation"},
+    "generator": {"generate", "generation"},
+    "generation": {"generate", "generator"},
+    "meal": {"food", "foods", "meals"},
+    "meals": {"food", "foods", "meal"},
+    "pay": {"payment", "payments", "purchase"},
+    "subscription": {"payment", "payments", "purchase"},
+}
+
+MIN_RELEVANCE_SCORE = 3
+QUERY_NORMALIZATION_RULES: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"^\s*(how about|what about|tell me about)\s+", re.IGNORECASE), ""),
+    (re.compile(r"\bt[aạ]o\s+autoflows?\b", re.IGNORECASE), "create autoflow"),
+    (re.compile(r"\bbao\s+nhi[eê]u\s+clients?\b", re.IGNORECASE), "how many clients"),
+    (re.compile(r"\bc[oó]\s+th[eể]\s+assign\b", re.IGNORECASE), "can assign"),
+    (
+        re.compile(
+            r"(?=.*\bautoflows?\b)(?=.*\bclients?\b)(?=.*\b(assign|limit|many|number|bao|nhi[eê]u)\b).*",
+            re.IGNORECASE,
+        ),
+        "autoflow multiple clients 100 1000",
+    ),
+    (re.compile(r"\bclient flow\b", re.IGNORECASE), "autoflow"),
+    (re.compile(r"\bautomati(?:ve|on)? client flow\b", re.IGNORECASE), "autoflow"),
+    (re.compile(r"\bautomate client flow\b", re.IGNORECASE), "autoflow"),
+    (re.compile(r"\bmeal plan generation\b", re.IGNORECASE), "meal plan generator"),
+    (re.compile(r"\bfood search\b", re.IGNORECASE), "log meal search"),
+    (re.compile(r"\bsearch food\b", re.IGNORECASE), "log meal search"),
+]
 
 
 @dataclass(frozen=True)
@@ -66,6 +115,7 @@ class SourceReference:
     title: str
     url: str
     kind: str
+    media_assets: list[dict[str, Any]] = field(default_factory=list)
 
 
 class SwarmVault:
@@ -88,13 +138,14 @@ class SwarmVault:
         return cls(nodes=nodes, edges=edges)
 
     def retrieve(self, query: str, top_k: int = 4, hops: int = 1) -> RetrievalResult:
-        seed_nodes = self._rank_nodes(query, top_k=top_k)
+        normalized_query = self._normalize_query(query)
+        seed_nodes = self._rank_nodes(normalized_query, top_k=top_k)
         expanded_ids = self._expand([node.id for node in seed_nodes], hops=hops)
         expanded_nodes = [
             self.nodes_by_id[node_id] for node_id in expanded_ids if node_id in self.nodes_by_id
         ]
         related_edges = self._related_edges(expanded_ids)
-        context = self._format_context(query, seed_nodes, expanded_nodes, related_edges)
+        context = self._format_context(query, normalized_query, seed_nodes, expanded_nodes, related_edges)
         sources = self._collect_sources(seed_nodes, expanded_nodes)
         return RetrievalResult(
             seed_nodes=seed_nodes,
@@ -126,10 +177,8 @@ class SwarmVault:
             scored.append((score, node.label.lower(), node))
 
         ranked = sorted(scored, key=lambda item: (-item[0], item[1]))
-        best = [node for score, _, node in ranked if score > 0]
-        if best:
-            return best[:top_k]
-        return [node for _, _, node in ranked[:top_k]]
+        best = [node for score, _, node in ranked if score >= MIN_RELEVANCE_SCORE]
+        return best[:top_k]
 
     def _expand(self, node_ids: list[str], hops: int) -> list[str]:
         seen: set[str] = set(node_ids)
@@ -158,7 +207,8 @@ class SwarmVault:
 
     def _format_context(
         self,
-        query: str,
+        original_query: str,
+        retrieval_query: str,
         seed_nodes: list[Node],
         expanded_nodes: list[Node],
         related_edges: list[Edge],
@@ -185,10 +235,11 @@ class SwarmVault:
 
         return "\n".join(
             [
-                f"Query: {query}",
+                f"Query: {original_query}",
+                *([f"Normalized retrieval query: {retrieval_query}"] if retrieval_query != original_query else []),
                 "",
                 "Relevant nodes:",
-                *node_lines,
+                *(node_lines or ["- No relevant Everfit help-center nodes matched this query."]),
                 "",
                 "Relevant edges:",
                 *(edge_lines or ["- No matching edges found"]),
@@ -196,12 +247,25 @@ class SwarmVault:
         )
 
     @staticmethod
+    def _normalize_query(query: str) -> str:
+        normalized = " ".join(query.split()).strip()
+        for pattern, replacement in QUERY_NORMALIZATION_RULES:
+            normalized = pattern.sub(replacement, normalized)
+        return " ".join(normalized.split()).strip() or query.strip()
+
+    @staticmethod
     def _tokenize(text: str) -> set[str]:
-        return {
+        tokens = {
             token
             for token in (match.group(0).lower() for match in TOKEN_PATTERN.finditer(text))
             if len(token) > 1 and token not in STOPWORDS
         }
+        expanded = set(tokens)
+        for token in tokens:
+            expanded.update(SYNONYMS.get(token, set()))
+            if token.endswith("s") and len(token) > 3:
+                expanded.add(token[:-1])
+        return expanded
 
     @staticmethod
     def _score_terms(query_terms: set[str], doc_terms: set[str]) -> int:
@@ -250,12 +314,20 @@ class SwarmVault:
                     title=node.label,
                     url=url,
                     kind=node.kind,
+                    media_assets=SwarmVault._media_assets(node.metadata),
                 )
             )
             if len(references) >= max_sources:
                 break
 
         return references
+
+    @staticmethod
+    def _media_assets(metadata: dict[str, Any]) -> list[dict[str, Any]]:
+        raw_assets = metadata.get("media_assets", [])
+        if not isinstance(raw_assets, list):
+            return []
+        return [asset for asset in raw_assets if isinstance(asset, dict)]
 
     @staticmethod
     def _excerpt(text: str, max_chars: int = 400) -> str:
